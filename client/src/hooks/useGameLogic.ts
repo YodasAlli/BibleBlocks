@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPiece, rotatePiece, canPlacePiece, placePiece, clearLines, getGhostPosition } from '../utils/tetris';
-import { playSound, stopAllSounds } from '../utils/audio';
+import { playGameSound, stopAllSounds } from '../utils/audio';
 import { biblicalWords } from '../data/words';
 import { verses } from '../data/verses';
 
@@ -120,7 +120,7 @@ export const useGameLogic = (onVerseComplete: (verse: any) => void) => {
     const newPiece = { ...currentPiece, x: currentPiece.x - 1 };
     if (canPlacePiece(board, newPiece)) {
       setCurrentPiece(newPiece);
-      playSound('move');
+      playGameSound('move');
     }
   }, [currentPiece, board]);
 
@@ -130,7 +130,7 @@ export const useGameLogic = (onVerseComplete: (verse: any) => void) => {
     const newPiece = { ...currentPiece, x: currentPiece.x + 1 };
     if (canPlacePiece(board, newPiece)) {
       setCurrentPiece(newPiece);
-      playSound('move');
+      playGameSound('move');
     }
   }, [currentPiece, board]);
 
@@ -140,7 +140,7 @@ export const useGameLogic = (onVerseComplete: (verse: any) => void) => {
     const rotatedPiece = rotatePiece(currentPiece);
     if (canPlacePiece(board, rotatedPiece)) {
       setCurrentPiece(rotatedPiece);
-      playSound('rotate');
+      playGameSound('rotate');
     }
   }, [currentPiece, board]);
 
@@ -175,7 +175,7 @@ export const useGameLogic = (onVerseComplete: (verse: any) => void) => {
           setDropTime(Math.max(100, INITIAL_DROP_TIME - (newLevel - 1) * 100));
         }
         
-        playSound('lineClear');
+        playGameSound('lineClear');
       }
       
       setBoard(clearedBoard);
@@ -190,10 +190,10 @@ export const useGameLogic = (onVerseComplete: (verse: any) => void) => {
       } else {
         // Game over
         setIsGameOver(true);
-        playSound('gameOver');
+        playGameSound('gameOver');
       }
       
-      playSound('drop');
+      playGameSound('drop');
     }
   }, [currentPiece, board, nextPiece, level, lines, createRandomPiece]);
 
@@ -206,7 +206,7 @@ export const useGameLogic = (onVerseComplete: (verse: any) => void) => {
       
       if (hasAllKeywords) {
         onVerseComplete(verse);
-        playSound('verse');
+        playGameSound('verse');
         break; // Only trigger one verse per clear
       }
     }

@@ -61,12 +61,21 @@ const Game: React.FC<GameProps> = ({ onBack }) => {
   }
 
   return (
-    <div className={`min-h-screen theme-${gameState.currentTheme} p-4`} {...touchHandlers}>
+    <div className={`min-h-screen theme-${gameState.currentTheme} p-4 relative`} {...touchHandlers}
+         style={{ background: 'linear-gradient(to bottom, #60a5fa, #2563eb)' }}>
+      {/* Floating stars background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-16 w-2 h-2 bg-white rounded-full animate-ping"></div>
+        <div className="absolute top-40 right-32 w-1 h-1 bg-white rounded-full animate-ping delay-1000"></div>
+        <div className="absolute bottom-60 left-24 w-2 h-2 bg-white rounded-full animate-ping delay-2000"></div>
+        <div className="absolute bottom-32 right-16 w-1 h-1 bg-white rounded-full animate-ping delay-500"></div>
+      </div>
+
       {/* Header */}
-      <div className="flex justify-between items-center mb-4">
+      <div className="flex justify-between items-center mb-4 relative z-10">
         <Button
           onClick={onBack}
-          className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded"
+          className="bg-gradient-to-b from-gray-500 to-gray-700 hover:from-gray-600 hover:to-gray-800 text-white px-6 py-3 rounded-full shadow-lg border-2 border-gray-400 font-bold"
         >
           ← Back
         </Button>
@@ -74,54 +83,68 @@ const Game: React.FC<GameProps> = ({ onBack }) => {
         <div className="flex items-center space-x-4">
           <Button
             onClick={isPaused ? resume : pause}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
+            className="bg-gradient-to-b from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white px-6 py-3 rounded-full shadow-lg border-2 border-blue-400 font-bold"
           >
             {isPaused ? 'Resume' : 'Pause'}
           </Button>
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-4 max-w-6xl mx-auto">
+      <div className="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto relative z-10">
         {/* Game Stats - Left Side */}
-        <div className="lg:w-64 space-y-4">
-          <div className="bg-yellow-100 rounded-lg p-4 border-2 border-yellow-300">
-            <div className="text-sm font-bold text-gray-700 mb-1">SCORE</div>
-            <div className="text-2xl font-bold text-gray-900">{formatNumber(score)}</div>
+        <div className="lg:w-72 space-y-4">
+          <div className="rounded-xl p-5 border-4 shadow-2xl"
+               style={{
+                 background: 'linear-gradient(135deg, #fbbf24, #f59e0b)',
+                 borderColor: '#fcd34d'
+               }}>
+            <div className="text-sm font-black text-white mb-2 tracking-wide">SCORE</div>
+            <div className="text-3xl font-black text-white drop-shadow-lg">{formatNumber(score)}</div>
           </div>
 
-          <div className="bg-yellow-100 rounded-lg p-4 border-2 border-yellow-300">
-            <div className="text-sm font-bold text-gray-700 mb-1">LEVEL</div>
-            <div className="text-2xl font-bold text-gray-900">{level}</div>
+          <div className="rounded-xl p-5 border-4 shadow-2xl"
+               style={{
+                 background: 'linear-gradient(135deg, #fbbf24, #f59e0b)',
+                 borderColor: '#fcd34d'
+               }}>
+            <div className="text-sm font-black text-white mb-2 tracking-wide">LEVEL</div>
+            <div className="text-3xl font-black text-white drop-shadow-lg">{level}</div>
           </div>
 
-          <div className="bg-yellow-100 rounded-lg p-4 border-2 border-yellow-300">
-            <div className="text-sm font-bold text-gray-700 mb-1">LINES</div>
-            <div className="text-2xl font-bold text-gray-900">{lines}</div>
-          </div>
-
-          <div className="bg-yellow-100 rounded-lg p-4 border-2 border-yellow-300">
-            <div className="text-sm font-bold text-gray-700 mb-1">💰 COINS</div>
-            <div className="text-2xl font-bold text-gray-900">{gameState.coins}</div>
+          <div className="rounded-xl p-5 border-4 shadow-2xl"
+               style={{
+                 background: 'linear-gradient(135deg, #fbbf24, #f59e0b)',
+                 borderColor: '#fcd34d'
+               }}>
+            <div className="text-sm font-black text-white mb-2 tracking-wide">💰 COINS</div>
+            <div className="text-3xl font-black text-white drop-shadow-lg">{gameState.coins}</div>
           </div>
         </div>
 
         {/* Game Board - Center */}
         <div className="flex-1 flex justify-center">
-          <GameBoard
-            board={board}
-            currentPiece={currentPiece}
-            isPaused={isPaused}
-          />
+          <div className="relative">
+            <GameBoard
+              board={board}
+              currentPiece={currentPiece}
+              isPaused={isPaused}
+            />
+          </div>
         </div>
 
         {/* Next Piece - Right Side */}
-        <div className="lg:w-64">
-          <div className="bg-yellow-100 rounded-lg p-4 border-2 border-yellow-300">
-            <div className="text-sm font-bold text-gray-700 mb-2">NEXT</div>
+        <div className="lg:w-72">
+          <div className="rounded-xl p-5 border-4 shadow-2xl mb-4"
+               style={{
+                 background: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
+                 borderColor: '#a78bfa'
+               }}>
+            <div className="text-sm font-black text-white mb-3 tracking-wide">NEXT</div>
             {nextPiece && (
-              <div className="bg-gray-800 rounded p-2">
+              <div className="bg-black/30 rounded-lg p-3 backdrop-blur-sm">
                 <div 
-                  className={`w-16 h-16 ${nextPiece.color} rounded flex items-center justify-center text-white font-bold text-xs text-center leading-tight`}
+                  className={`w-20 h-20 ${nextPiece.color} rounded-lg flex items-center justify-center text-white font-bold text-sm text-center leading-tight shadow-lg border-2 border-white/20`}
+                  style={{ background: 'linear-gradient(135deg, currentColor, rgba(0,0,0,0.2))' }}
                 >
                   {nextPiece.word}
                 </div>
@@ -129,23 +152,36 @@ const Game: React.FC<GameProps> = ({ onBack }) => {
             )}
           </div>
 
-          {/* Power-ups */}
-          <div className="mt-4 space-y-2">
-            {gameState.powerUps.holyLight > 0 && (
-              <Button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white">
-                ⚡ Holy Light ({gameState.powerUps.holyLight})
-              </Button>
-            )}
-            {gameState.powerUps.graceDrop > 0 && (
-              <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white">
-                ⏰ Grace Drop ({gameState.powerUps.graceDrop})
-              </Button>
-            )}
-            {gameState.powerUps.angelAid > 0 && (
-              <Button className="w-full bg-purple-500 hover:bg-purple-600 text-white">
-                👼 Angel Aid ({gameState.powerUps.angelAid})
-              </Button>
-            )}
+          {/* Power-ups Store */}
+          <div className="rounded-xl p-5 border-4 shadow-2xl"
+               style={{
+                 background: 'linear-gradient(135deg, #d4b896, #b8860b)',
+                 borderColor: '#f4d03f'
+               }}>
+            <div className="text-sm font-black text-white mb-3 tracking-wide">STORE</div>
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3 bg-white/10 rounded-lg p-3">
+                <div className="text-2xl">⚡</div>
+                <div className="flex-1">
+                  <div className="text-xs font-bold text-white">Holy Light</div>
+                  <div className="text-xs text-white/80">💰 150</div>
+                </div>
+              </div>
+              <div className="flex items-center space-x-3 bg-white/10 rounded-lg p-3">
+                <div className="text-2xl">⏰</div>
+                <div className="flex-1">
+                  <div className="text-xs font-bold text-white">Grace Drop</div>
+                  <div className="text-xs text-white/80">💰 300</div>
+                </div>
+              </div>
+              <div className="flex items-center space-x-3 bg-white/10 rounded-lg p-3">
+                <div className="text-2xl">👼</div>
+                <div className="flex-1">
+                  <div className="text-xs font-bold text-white">Angel Aid</div>
+                  <div className="text-xs text-white/80">💰 250</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

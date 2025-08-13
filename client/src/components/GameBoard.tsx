@@ -84,24 +84,51 @@ const GameBoard: React.FC<GameBoardProps> = ({ board, currentPiece, isPaused }) 
     const pixelX = x * CELL_SIZE;
     const pixelY = y * CELL_SIZE;
 
-    // Draw block background
+    // Create gradient for 3D effect
+    const gradient = ctx.createLinearGradient(pixelX, pixelY, pixelX + CELL_SIZE, pixelY + CELL_SIZE);
+    const baseColor = getColorValue(color);
+    gradient.addColorStop(0, lightenColor(baseColor, 20));
+    gradient.addColorStop(1, darkenColor(baseColor, 20));
+
+    // Draw block background with gradient
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = getColorValue(color);
-    ctx.fillRect(pixelX + 1, pixelY + 1, CELL_SIZE - 2, CELL_SIZE - 2);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(pixelX + 2, pixelY + 2, CELL_SIZE - 4, CELL_SIZE - 4);
 
-    // Draw border
+    // Draw highlight on top and left
+    ctx.fillStyle = lightenColor(baseColor, 40);
+    ctx.fillRect(pixelX + 1, pixelY + 1, CELL_SIZE - 2, 2); // top
+    ctx.fillRect(pixelX + 1, pixelY + 1, 2, CELL_SIZE - 2); // left
+
+    // Draw shadow on bottom and right
+    ctx.fillStyle = darkenColor(baseColor, 40);
+    ctx.fillRect(pixelX + 1, pixelY + CELL_SIZE - 3, CELL_SIZE - 2, 2); // bottom
+    ctx.fillRect(pixelX + CELL_SIZE - 3, pixelY + 1, 2, CELL_SIZE - 2); // right
+
+    // Draw main border
     ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(pixelX + 1, pixelY + 1, CELL_SIZE - 2, CELL_SIZE - 2);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(pixelX + 1.5, pixelY + 1.5, CELL_SIZE - 3, CELL_SIZE - 3);
 
-    // Draw word text
-    ctx.fillStyle = 'white';
-    ctx.font = 'bold 8px Arial';
+    // Draw word text with shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+    ctx.font = 'bold 7px Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     
     // Split long words
     const words = word.length > 8 ? [word.slice(0, 4), word.slice(4)] : [word];
+    words.forEach((w, i) => {
+      // Text shadow
+      ctx.fillText(
+        w, 
+        pixelX + CELL_SIZE / 2 + 1, 
+        pixelY + CELL_SIZE / 2 + 1 + (words.length > 1 ? (i - 0.5) * 6 : 0)
+      );
+    });
+
+    // Draw actual text
+    ctx.fillStyle = 'white';
     words.forEach((w, i) => {
       ctx.fillText(
         w, 
@@ -111,6 +138,28 @@ const GameBoard: React.FC<GameBoardProps> = ({ board, currentPiece, isPaused }) 
     });
 
     ctx.globalAlpha = 1;
+  };
+
+  const lightenColor = (color: string, percent: number): string => {
+    const num = parseInt(color.replace("#", ""), 16);
+    const amt = Math.round(2.55 * percent);
+    const R = (num >> 16) + amt;
+    const G = (num >> 8 & 0x00FF) + amt;
+    const B = (num & 0x0000FF) + amt;
+    return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+      (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+      (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+  };
+
+  const darkenColor = (color: string, percent: number): string => {
+    const num = parseInt(color.replace("#", ""), 16);
+    const amt = Math.round(2.55 * percent);
+    const R = (num >> 16) - amt;
+    const G = (num >> 8 & 0x00FF) - amt;
+    const B = (num & 0x0000FF) - amt;
+    return "#" + (0x1000000 + (R > 255 ? 255 : R < 0 ? 0 : R) * 0x10000 +
+      (G > 255 ? 255 : G < 0 ? 0 : G) * 0x100 +
+      (B > 255 ? 255 : B < 0 ? 0 : B)).toString(16).slice(1);
   };
 
   const getColorValue = (color: string): string => {
@@ -131,12 +180,19 @@ const GameBoard: React.FC<GameBoardProps> = ({ board, currentPiece, isPaused }) 
 
   return (
     <div className="relative">
-      <canvas
-        ref={canvasRef}
-        width={BOARD_WIDTH * CELL_SIZE}
-        height={BOARD_HEIGHT * CELL_SIZE}
-        className="border-4 border-yellow-600 rounded-lg bg-gray-800"
-      />
+      <div className="p-2 rounded-2xl shadow-2xl border-4"
+           style={{
+             background: 'linear-gradient(135deg, #fbbf24, #f59e0b)',
+             borderColor: '#fcd34d'
+           }}>
+        <canvas
+          ref={canvasRef}
+          width={BOARD_WIDTH * CELL_SIZE}
+          height={BOARD_HEIGHT * CELL_SIZE}
+          className="rounded-xl shadow-inner"
+          style={{ backgroundColor: '#1f2937' }}
+        />
+      </div>
     </div>
   );
 };

@@ -68,14 +68,30 @@ export const setGlobalVolume = (volume: number) => {
   });
 };
 
+// Map game sound names to actual audio files
+const soundMapping: { [key: string]: string } = {
+  move: 'hit',
+  rotate: 'hit', 
+  drop: 'hit',
+  lineClear: 'success',
+  verse: 'success',
+  gameOver: 'hit'
+};
+
+// Enhanced playSound that handles mapping
+export const playGameSound = (soundName: string, volume: number = 1, loop: boolean = false) => {
+  const mappedSound = soundMapping[soundName] || soundName;
+  return playSound(mappedSound, volume, loop);
+};
+
 // Predefined sound effects for game events
 export const playSoundEffect = {
-  move: () => playSound('hit', 0.3),
-  rotate: () => playSound('hit', 0.4),
-  drop: () => playSound('hit', 0.5),
-  lineClear: () => playSound('success', 0.7),
-  verse: () => playSound('success', 1.0),
-  gameOver: () => playSound('hit', 0.8),
-  menuSelect: () => playSound('hit', 0.3),
-  purchase: () => playSound('success', 0.6)
+  move: () => playGameSound('move', 0.3),
+  rotate: () => playGameSound('rotate', 0.4), 
+  drop: () => playGameSound('drop', 0.5),
+  lineClear: () => playGameSound('lineClear', 0.7),
+  verse: () => playGameSound('verse', 1.0),
+  gameOver: () => playGameSound('gameOver', 0.8),
+  menuSelect: () => playGameSound('move', 0.3),
+  purchase: () => playGameSound('lineClear', 0.6)
 };
