@@ -1,0 +1,83 @@
+Here’s a clean, store-ready description of Tetris With a Twist (Faith Edition) and everything it includes.
+
+What it is
+A relaxing, faith-inspired, Tetris-style puzzler. Colorful blocks drop into a grid—each block carries a biblical word. Clear lines to score, and line up specific word combos to reveal Bible verses with bonus rewards.
+
+Core Gameplay
+Falling word blocks: Classic tetromino shapes labeled with your 36 words (Faith, Grace, Hope, Love, Truth, Peace, Light, Mercy, Trust, Joy, Forgive, Pray, Bless, Serve, Holy, Cross, Christ, Heaven, Moses… Salvation).
+
+Controls: Tap/drag to move, tap to rotate, swipe down to drop.
+
+Line clears & combos: Standard clears earn points; chained clears build a multiplier.
+
+Verse matches: When required keywords are present/cleared together, a verse popup appears with glow, sound, and a coin bonus.
+
+Progression: Speed ramps up over time; periodic milestones award extra coins.
+
+Verse System
+Curated verse set (10): John 3:16; Philippians 4:13; Romans 8:28; Psalm 23:1; Jeremiah 29:11; Proverbs 3:5-6; Matthew 6:33; 1 Cor 13:4-7; Philippians 4:6-7; Isaiah 41:10.
+
+Keyword mapping: Each verse has 2–4 trigger words (e.g., Love + Christ (+ Life/Son) → John 3:16).
+
+Rewards: On trigger, you get coins + score burst; verse text card fades in/out without interrupting play.
+
+Verse log (collector): Unlocked verses are added to a simple in-game journal for re-reading.
+
+Modes & Flow
+Classic Play (endless): Default mode; chase high score and collect coins.
+
+Quick Play: One-tap start with current theme and power-up loadout.
+
+Game Over: Summary screen (score, best, coins earned, verses unlocked) with replay.
+
+Power-Ups
+Holy Light: Clear any chosen row.
+
+Grace Drop: Slow time for several seconds.
+
+Angel Aid: Auto-aligns the next piece into the best fit.
+
+How you earn/use: Buy with coins between runs or watch a rewarded ad (if enabled).
+
+Themes (Unlockable)
+Heaven: Cloudy sky, light rays, harp ambience.
+
+Ark: Warm wood + rain ambience, subtle droplets.
+
+Garden: Lush greens, birds + soft piano.
+
+Unlocking: Purchase with coins; switch anytime from the Themes screen.
+
+Economy & Monetization (ready to wire)
+Coins: Earned from play, combos, and verse completions; spent on themes & power-ups.
+
+Ads (optional):
+
+Interstitials between runs.
+
+Rewarded ads for coins/continue.
+
+IAP: One-time Remove Ads; optional coin packs (design stub).
+
+Audio & Feel
+Ambient music per theme, soft SFX for drops/clears, special chime on “Verse Complete!”
+
+Haptics for line clears and verse triggers (device-supported).
+
+UX & Settings
+Menus: Play, Themes, Power-Ups, Settings.
+
+Settings: Music/SFX toggles, haptics toggle, left/right controls.
+
+Accessibility: High-contrast fonts, color-safe palette, large tap targets.
+
+Tech & Save Data
+Engine: Unity 2D (C#), mobile-first UI.
+
+Platforms: Android & iOS.
+
+Local save: High score, coins, owned themes, collected verses, settings.
+
+Roadmap options (easy add-ons)
+Daily Verse Challenge, verse packs (OT/NT), difficulty presets, cloud save, leaderboards/achievements.
+
