@@ -1,0 +1,176 @@
+/* Base theme variables */
+:root {
+  --primary-color: #3b82f6;
+  --secondary-color: #60a5fa;
+  --accent-color: #fbbf24;
+  --background-primary: #3b82f6;
+  --background-secondary: #1e40af;
+}
+
+/* Heaven Theme */
+.theme-heaven {
+  --primary-color: #3b82f6;
+  --secondary-color: #60a5fa;
+  --accent-color: #fbbf24;
+  background: linear-gradient(to bottom, #93c5fd, #3b82f6);
+  background-attachment: fixed;
+}
+
+.theme-heaven::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.3) 2px, transparent 2px),
+    radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.1) 3px, transparent 3px);
+  background-size: 200px 200px, 150px 150px, 300px 300px;
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Ark Theme */
+.theme-ark {
+  --primary-color: #92400e;
+  --secondary-color: #d97706;
+  --accent-color: #fbbf24;
+  background: linear-gradient(to bottom, #d97706, #92400e);
+  background-attachment: fixed;
+}
+
+.theme-ark::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(90deg, rgba(139, 69, 19, 0.1) 50%, transparent 50%),
+    linear-gradient(rgba(160, 82, 45, 0.1) 50%, transparent 50%);
+  background-size: 60px 60px, 30px 30px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Garden Theme */
+.theme-garden {
+  --primary-color: #059669;
+  --secondary-color: #10b981;
+  --accent-color: #fbbf24;
+  background: linear-gradient(to bottom, #6ee7b7, #059669);
+  background-attachment: fixed;
+}
+
+.theme-garden::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(34, 197, 94, 0.2) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(22, 163, 74, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px, 80px 80px;
+  animation: sway 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Desert Theme */
+.theme-desert {
+  --primary-color: #d97706;
+  --secondary-color: #f59e0b;
+  --accent-color: #dc2626;
+  background: linear-gradient(to bottom, #fbbf24, #d97706);
+  background-attachment: fixed;
+}
+
+.theme-desert::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(ellipse at center, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+  background-size: 200px 100px;
+  animation: shimmer 25s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Mountain Theme */
+.theme-mountain {
+  --primary-color: #4b5563;
+  --secondary-color: #6b7280;
+  --accent-color: #fbbf24;
+  background: linear-gradient(to bottom, #9ca3af, #4b5563);
+  background-attachment: fixed;
+}
+
+.theme-mountain::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    polygon(50% 0%, 0% 100%, 100% 100%);
+  background-image: 
+    linear-gradient(45deg, rgba(75, 85, 99, 0.2) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(107, 114, 128, 0.1) 25%, transparent 25%);
+  background-size: 100px 100px, 100px 100px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+/* Theme-specific UI adjustments */
+.theme-heaven .bg-primary { background-color: var(--primary-color); }
+.theme-ark .bg-primary { background-color: var(--primary-color); }
+.theme-garden .bg-primary { background-color: var(--primary-color); }
+.theme-desert .bg-primary { background-color: var(--primary-color); }
+.theme-mountain .bg-primary { background-color: var(--primary-color); }
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .theme-heaven::before,
+  .theme-ark::before,
+  .theme-garden::before,
+  .theme-desert::before,
+  .theme-mountain::before {
+    background-size: 100px 100px, 75px 75px, 150px 150px;
+  }
+}
+
+/* Accessibility - Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .theme-heaven::before,
+  .theme-garden::before,
+  .theme-desert::before {
+    animation: none;
+  }
+}
