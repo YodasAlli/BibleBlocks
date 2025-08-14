@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tetris With a Twist</string>
+    <string name="title_activity_main">Tetris With a Twist</string>
+    <string name="package_name">com.brandonsanderson.faithtetris</string>
+    <string name="custom_url_scheme">com.brandonsanderson.faithtetris</string>
+</resources>
